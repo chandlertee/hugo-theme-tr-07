@@ -1,19 +1,13 @@
-name = 'TR-07'
-license = 'MIT'
-licenselink = 'https://github.com/chandlertee/gohugo-theme-tr-07/LICENSE'
-description = 'Theme description'
+name = "TR-07"
+license = "MIT"
+licenselink = "https://github.com/chandlertee/hugo-theme-tr-07/blob/main/LICENSE"
+description = "A blog theme that looks like a red and silver pocket cassette player. Posts are numbered tracks on side A and side B, and the tape winds from reel to reel as you read."
+homepage = "https://github.com/chandlertee/hugo-theme-tr-07"
+demosite = "https://chandlertee.github.io/hugo-theme-tr-07/"
+tags = ["blog", "personal", "retro", "dark", "light", "responsive"]
+features = ["light and dark mode", "reading progress", "table of contents", "syntax highlighting", "copy code button", "alerts", "cover images", "series", "related posts", "pagination", "rss", "open graph", "i18n", "multilingual", "print styles", "hugo modules"]
+min_version = "0.146.0"
 
-# The home page of the theme, where the source can be found
-homepage = 'https://github.com/chandlertee/gohugo-theme-tr-07'
-
-# If you have a running demo of the theme
-demosite = 'https://owner.github.io/repo'
-
-# Taxonomy terms
-tags = ['blog', 'company']
-features = ['some', 'awesome', 'features']
-
-# If the theme has a single author
 [author]
-  name = 'Chandler Thompson'
-  homepage = 'https://chandlerthompson.dev'
+  name = "Chandler Thompson"
+  homepage = "https://chandlerthompson.dev"

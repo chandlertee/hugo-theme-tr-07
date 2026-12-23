@@ -1,23 +1,52 @@
-baseURL = 'https://example.org/'
-languageCode = 'en-US'
-title = 'My New Hugo Site'
+baseURL = "https://chandlertee.github.io/hugo-theme-tr-07/"
+locale = "en-US"
+title = "TR-07"
+theme = "hugo-theme-tr-07"
+themesDir = "../.."
+copyright = "Demo content © Chandler Thompson"
+enableRobotsTXT = true
+capitalizeListTitles = false   # keep tag and series names as typed
+
+[pagination]
+  pagerSize = 5
+
+[params]
+  description = "A Hugo theme that looks like a pocket cassette player: red paint, brushed silver, and a tape that winds as you read."
+  mainSections = ["posts", "notes"]
+  favicon = "favicon.svg"
+
+[params.tr07]
+  tagline = "A cassette player for your words"
+
+[taxonomies]
+  tag = "tags"
+  series = "series"
 
 [[menus.main]]
-name = 'Home'
-pageRef = '/'
-weight = 10
-
+  name = "Posts"
+  pageRef = "/posts"
+  weight = 10
 [[menus.main]]
-name = 'Posts'
-pageRef = '/posts'
-weight = 20
-
+  name = "Notes"
+  pageRef = "/notes"
+  weight = 20
 [[menus.main]]
-name = 'Tags'
-pageRef = '/tags'
-weight = 30
+  name = "Tags"
+  pageRef = "/tags"
+  weight = 30
+[[menus.main]]
+  name = "About"
+  pageRef = "/about"
+  weight = 40
 
-[module]
-  [module.hugoVersion]
-    extended = false
-    min = "0.116.0"
+[[menus.social]]
+  name = "GitHub"
+  url = "https://github.com/chandlertee/hugo-theme-tr-07"
+  weight = 10
+[[menus.social]]
+  name = "chandlerthompson.dev"
+  url = "https://chandlerthompson.dev"
+  weight = 20
+
+[markup.goldmark.parser.attribute]
+  block = true

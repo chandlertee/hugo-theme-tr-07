@@ -1,0 +1,57 @@
+{{ define "header" }}
+<header>
+  <div class="edge"><div class="wrap bar">
+    <span class="tagline">{{ site.Params.tr07.tagline }}</span>
+    {{ partial "controls.html" . }}
+  </div></div>
+  <div class="shell"><div class="wrap hero">
+    <div>
+      <h1 class="logo">{{ site.Title }}</h1>
+      {{ with .Content }}<div class="blurb">{{ . }}</div>{{ else }}{{ with site.Params.description }}<p class="blurb">{{ . }}</p>{{ end }}{{ end }}
+    </div>
+    {{ partial "tape.html" . }}
+  </div></div>
+  <div class="trim"></div>
+</header>
+{{ end }}
+
+{{ define "main" }}
+{{- $n := int site.Params.tr07.tracks }}
+{{- $sections := site.Params.tr07.sides }}
+{{- if not $sections }}{{ $sections = site.MainSections }}{{ end }}
+{{- $sides := slice }}
+{{- if eq (len $sections) 1 }}
+  {{- /* One section fills both sides, and side B carries on counting. */}}
+  {{- $all := (where site.RegularPages "Section" (index $sections 0)).ByDate.Reverse }}
+  {{- $shown := first (mul $n 2) $all }}
+  {{- $half := int (math.Ceil (div (len $shown) 2.0)) }}
+  {{- $sec := site.GetPage (printf "/%s" (index $sections 0)) }}
+  {{- $more := gt (len $all) (len $shown) }}
+  {{- $sides = $sides | append (dict "pages" (first $half $shown) "start" 1) }}
+  {{- with after $half $shown }}
+    {{- $sides = $sides | append (dict "pages" . "start" (add $half 1) "section" $sec "more" $more) }}
+  {{- end }}
+{{- else }}
+  {{- range $sections }}
+    {{- $all := (where site.RegularPages "Section" .).ByDate.Reverse }}
+    {{- with $all }}
+      {{- $sides = $sides | append (dict "pages" (first $n .) "start" 1 "section" (site.GetPage (printf "/%s" (index . 0).Section)) "title" true "more" (gt (len .) $n)) }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+<div class="sides">
+  {{- range $i, $side := $sides }}
+  {{- $letter := substr "ABCDEFGHIJKLMNOPQRSTUVWXYZ" $i 1 }}
+  <section aria-labelledby="side-{{ $letter }}">
+    <h2 class="side-title" id="side-{{ $letter }}">
+      {{- if .title }}<span class="side-letter" aria-hidden="true">{{ $letter }}</span> <a href="{{ .section.RelPermalink }}">{{ .section.LinkTitle }}</a>
+      {{- else }}<span class="side-letter" aria-hidden="true">{{ $letter }}</span> {{ T "side" (dict "Letter" $letter) }}{{ end -}}
+    </h2>
+    {{ partial "tracks.html" (dict "pages" .pages "start" .start) }}
+    {{- if and .more .section }}
+    <p class="more"><a href="{{ .section.RelPermalink }}">{{ T "all_in" (dict "Title" .section.LinkTitle) }} <span aria-hidden="true">→</span></a></p>
+    {{- end }}
+  </section>
+  {{- end }}
+</div>
+{{ end }}

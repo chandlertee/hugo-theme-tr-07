@@ -1,0 +1,21 @@
+{{- /* Every taxonomy the site defines, one row each. A series also says which
+       track this is, counted by date. */}}
+{{- $page := . }}
+{{- $rows := slice }}
+{{- range $plural, $_ := site.Taxonomies }}{{ with $page.GetTerms $plural }}{{ $rows = $rows | append (dict "plural" $plural "terms" .) }}{{ end }}{{ end }}
+{{- with $rows }}
+<dl class="terms">
+  {{- range . }}
+  {{- $plural := .plural }}
+  <dt>{{ (index .terms 0).Parent.LinkTitle }}</dt>
+  <dd>
+    {{- range $term := .terms }}
+    <span><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+      {{- if and (eq $plural "series") (gt (len .Pages) 1) }}
+        {{- range $i, $p := .Pages.ByDate }}{{ if eq $p.RelPermalink $page.RelPermalink }} / {{ T "part_of" (dict "Part" (add $i 1) "Total" (len $term.Pages)) }}{{ end }}{{ end }}
+      {{- end }}</span>
+    {{- end }}
+  </dd>
+  {{- end }}
+</dl>
+{{- end }}

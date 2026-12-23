@@ -1,0 +1,8 @@
+{{ define "main" }}
+{{- $pager := .Paginate .Pages }}
+<div class="column">
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  {{ partial "tracks.html" (dict "pages" $pager.Pages "start" (add 1 (mul (sub $pager.PageNumber 1) $pager.PagerSize)) "descriptions" true) }}
+  {{ partial "pager.html" $pager }}
+</div>
+{{ end }}

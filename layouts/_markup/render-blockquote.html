@@ -1,0 +1,20 @@
+{{- /* GitHub-style alerts (> [!NOTE], > [!WARNING] ...) get a label with an
+       indicator light. Add - or + after the type to make one foldable. */}}
+{{- if eq .Type "alert" }}
+{{- $label := or .AlertTitle (T .AlertType) (title .AlertType) }}
+{{- if .AlertSign }}
+<details class="alert alert-{{ .AlertType }}"{{ if eq .AlertSign "+" }} open{{ end }}>
+  <summary class="alert-label">{{ $label }}</summary>
+  {{ .Text }}
+</details>
+{{- else }}
+<div class="alert alert-{{ .AlertType }}" role="note">
+  <p class="alert-label">{{ $label }}</p>
+  {{ .Text }}
+</div>
+{{- end }}
+{{- else }}
+<blockquote>
+  {{ .Text }}
+</blockquote>
+{{- end }}

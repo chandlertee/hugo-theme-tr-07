@@ -1,0 +1,12 @@
+{{- $fmt := site.Params.tr07.dateFormat }}
+{{- if .IsPage }}
+{{- if not .Date.IsZero }}
+<p class="meta">
+  <time datetime="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">{{ .Date | time.Format $fmt }}</time>
+  {{- if gt (.Lastmod.Format "20060102") (.Date.Format "20060102") }} / {{ T "updated" }} <time datetime="{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}">{{ .Lastmod | time.Format $fmt }}</time>{{ end }} / {{ T "reading_time" .ReadingTime }}
+  {{- if .Draft }} / {{ T "draft" }}{{ end }}
+</p>
+{{- end }}
+{{- else if ne .Kind "taxonomy" }}
+<p class="meta">{{ T "tracks" (len .Pages) }}</p>
+{{- end }}

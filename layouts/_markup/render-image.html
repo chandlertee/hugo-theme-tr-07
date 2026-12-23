@@ -1,0 +1,6 @@
+{{- $res := "" }}
+{{- $u := urls.Parse .Destination }}
+{{- if not $u.IsAbs }}
+  {{- with .PageInner.Resources.Get $u.Path }}{{ $res = . }}{{ else }}{{ with resources.Get $u.Path }}{{ $res = . }}{{ end }}{{ end }}
+{{- end }}
+{{- partial "image.html" (dict "res" $res "src" .Destination "alt" .PlainText "title" .Title) -}}

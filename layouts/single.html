@@ -1,0 +1,20 @@
+{{ define "main" }}
+{{- $toc := partial "toc.html" . }}
+<div class="post">
+  <aside class="deck-side">
+    {{ partial "tape.html" . }}
+    {{ $toc }}
+  </aside>
+  <article>
+    {{- with .Resources.ByType "image" }}{{ with .GetMatch "{*cover*,*feature*}" }}
+    <div class="cover">{{ partial "image.html" (dict "res" . "alt" ($.Params.coverAlt | default "") "eager" true) }}</div>
+    {{- end }}{{ end }}
+    <div class="prose" data-progress>
+      {{ .Content }}
+    </div>
+    {{ partial "terms.html" . }}
+    {{ partial "related.html" . }}
+    {{ partial "prevnext.html" . }}
+  </article>
+</div>
+{{ end }}

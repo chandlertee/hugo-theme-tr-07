@@ -1,1 +1,4 @@
-exampleSite
+.DS_Store
+/exampleSite/public/
+/exampleSite/resources/
+.hugo_build.lock

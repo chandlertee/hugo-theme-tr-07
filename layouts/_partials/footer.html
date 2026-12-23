@@ -1,0 +1,19 @@
+<footer>
+  <div class="trim"></div>
+  <div class="shell"><div class="wrap foot">
+    <p>
+      {{- with site.Copyright }}{{ . | markdownify }}{{ else }}&copy; {{ now.Year }} {{ site.Title }}{{ end -}}
+    </p>
+    <nav aria-label="{{ T "social" }}">
+      <ul>
+        {{- range site.Menus.social }}
+        <li><a href="{{ .URL }}" rel="{{ or .Params.rel "me" }}">{{ .Name }}</a></li>
+        {{- end }}
+        {{- with site.Home.OutputFormats.Get "rss" }}
+        <li><a href="{{ .RelPermalink }}">{{ T "rss" }}</a></li>
+        {{- end }}
+        <li>{{ T "theme" }}: <a href="https://github.com/chandlertee/hugo-theme-tr-07">TR-07</a></li>
+      </ul>
+    </nav>
+  </div></div>
+</footer>

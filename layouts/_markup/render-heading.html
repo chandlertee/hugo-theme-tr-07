@@ -1,0 +1,4 @@
+<h{{ .Level }} id="{{ .Anchor }}"{{ with .Attributes.class }} class="{{ . }}"{{ end }}>
+  {{- .Text }}
+  {{- if site.Params.tr07.headingAnchors }} <a class="anchor" href="#{{ .Anchor }}" aria-label="{{ T "link_to_section" (dict "Title" (.Text | plainify)) }}">#</a>{{ end -}}
+</h{{ .Level }}>

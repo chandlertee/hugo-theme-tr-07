@@ -1,0 +1,8 @@
+{{- /* Lists run newest first, so the next page is the older one. */}}
+{{- if gt .TotalPages 1 }}
+<nav class="pager" aria-label="{{ T "pages" }}">
+  {{ if .HasNext }}<a href="{{ .Next.URL }}" rel="next">{{ partial "icon.html" "rewind" }}{{ T "older" }}</a>{{ else }}<span></span>{{ end }}
+  <span class="pager-count">{{ .PageNumber }} / {{ .TotalPages }}</span>
+  {{ if .HasPrev }}<a href="{{ .Prev.URL }}" rel="prev">{{ T "newer" }}{{ partial "icon.html" "forward" }}</a>{{ else }}<span></span>{{ end }}
+</nav>
+{{- end }}

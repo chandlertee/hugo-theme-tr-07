@@ -1,0 +1,11 @@
+{{- /* Always emit Chroma classes, so the colors in tr-07.css apply whatever
+       the site's markup.highlight settings are. The copy button stays hidden
+       until tr-07.js finds a clipboard to copy to. */}}
+{{- $lang := or .Type "text" }}
+<div class="code">
+  <div class="code-bar">
+    <span>{{ if ne $lang "text" }}{{ $lang }}{{ end }}</span>
+    <button class="code-copy" type="button" hidden data-copied="{{ T "copied" }}">{{ T "copy" }}</button>
+  </div>
+  {{ transform.Highlight .Inner $lang (merge .Options (dict "noClasses" false)) }}
+</div>

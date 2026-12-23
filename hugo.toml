@@ -1,0 +1,25 @@
+# Theme defaults. Anything here can be overridden in the site's own config.
+
+[module.hugoVersion]
+  extended = false
+  min = "0.146.0"
+
+[params.tr07]
+  # Small line of text at the top left of the home page.
+  tagline = ""
+  # Sections to put on the home page, one per side: ["posts", "notes"].
+  # Leave empty to use the site's mainSections. With only one section, its
+  # latest posts are split across side A and side B.
+  sides = []
+  # Tracks listed on each side.
+  tracks = 8
+  # Contents list beside each post. Pages can set toc = false.
+  toc = true
+  # A # link after each heading, shown on hover.
+  headingAnchors = true
+  # Up to three related posts under each post. Pages can set related = false.
+  related = true
+  # Older and newer links under each post. Pages can set prevNext = false.
+  prevNext = true
+  # Any Go time layout. Month names follow the site's language.
+  dateFormat = "Jan 2, 2006"

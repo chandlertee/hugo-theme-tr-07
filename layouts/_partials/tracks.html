@@ -1,0 +1,25 @@
+{{- /*
+A numbered track list.
+@context {pages} pages
+@context {int}   start         number of the first track
+@context {bool}  descriptions  show each page's description
+*/}}
+{{- $fmt := site.Params.tr07.dateFormat }}
+{{- $descriptions := .descriptions }}
+{{- $start := .start }}
+<ol class="tracks" start="{{ $start }}">
+  {{- range $i, $p := .pages }}
+  <li>
+    <span class="track-no" aria-hidden="true">{{ add $start $i }}</span>
+    <div>
+      <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+      {{- if and $descriptions .Description }}
+      <p>{{ .Description }}</p>
+      {{- end }}
+      {{- if not .Date.IsZero }}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format $fmt }}</time>
+      {{- end }}
+    </div>
+  </li>
+  {{- end }}
+</ol>

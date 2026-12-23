@@ -1,0 +1,26 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ printf "%s | %s" .Title site.Title }}{{ end }}</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b4b8bd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#3a3d42" media="(prefers-color-scheme: dark)">
+{{- /* Apply a saved choice before first paint, so there's no flash. */}}
+<script>try{var t=localStorage.getItem("tr07-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+{{- $rs := resources.Get "fonts/radio-stars.woff2" }}
+{{- $nk := resources.Get "fonts/nk57-monospace.woff2" }}
+<link rel="preload" href="{{ $rs.RelPermalink }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ $nk.RelPermalink }}" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Radio Stars";src:url("{{ $rs.RelPermalink }}") format("woff2");font-display:swap}
+@font-face{font-family:"NK57 Monospace";src:url("{{ $nk.RelPermalink }}") format("woff2");font-display:swap}
+</style>
+{{ partialCached "head/css.html" . }}
+{{ partialCached "head/js.html" . }}
+{{- partial "head/seo.html" . }}
+{{- with site.Params.favicon }}
+<link rel="icon" href="{{ . | relURL }}">
+{{- end }}
+{{- if hugo.IsProduction }}{{ with site.Config.Services.GoogleAnalytics.ID }}
+{{ partial "google_analytics.html" $ }}
+{{- end }}{{ end }}
+{{ partial "extend-head.html" . }}

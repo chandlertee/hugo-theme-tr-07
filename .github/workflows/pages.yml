@@ -1,0 +1,72 @@
+name: Demo site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # The oldest Hugo the theme supports, and the one the demo ships with.
+        hugo: ["0.146.0", "0.171.1"]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Hugo ${{ matrix.hugo }}
+        run: |
+          curl -sSL -o hugo.tar.gz \
+            "https://github.com/gohugoio/hugo/releases/download/v${{ matrix.hugo }}/hugo_${{ matrix.hugo }}_linux-amd64.tar.gz"
+          tar -xzf hugo.tar.gz hugo
+          sudo mv hugo /usr/local/bin/hugo
+          hugo version
+      - id: pages
+        if: matrix.hugo == '0.171.1'
+        uses: actions/configure-pages@v6
+      - name: Build exampleSite
+        working-directory: exampleSite
+        run: |
+          hugo --gc --minify --themesDir ../.. \
+            ${{ steps.pages.outputs.base_url && format('--baseURL {0}/', steps.pages.outputs.base_url) || '' }}
+      - name: Check the build
+        working-directory: exampleSite/public
+        run: |
+          grep -Eq 'class="?side-letter' index.html
+          grep -q 'Track 2 of 3' posts/two-sides/index.html
+          grep -q 'alert alert-warning' posts/words/index.html
+          grep -Eq 'og:image"? content="?[^" >]*cover' posts/covers/index.html
+      - name: Check a two-language site
+        run: |
+          mkdir -p /tmp/multi/content /tmp/multi/themes
+          ln -s "$PWD" /tmp/multi/themes/hugo-theme-tr-07
+          printf 'baseURL = "https://example.org/"\ntitle = "T"\ntheme = "hugo-theme-tr-07"\n[languages.en]\nweight = 1\n[languages.de]\nweight = 2\n' > /tmp/multi/hugo.toml
+          printf -- '---\ntitle: A\n---\n' | tee /tmp/multi/content/a.md > /tmp/multi/content/a.de.md
+          hugo --source /tmp/multi
+          grep -q 'hreflang="de" href="https://example.org/de/a/"' /tmp/multi/public/a/index.html
+          grep -Eq 'class="?languages' /tmp/multi/public/a/index.html
+      - if: matrix.hugo == '0.171.1'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: exampleSite/public
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,8 @@
+{{- if and (partial "_funcs/opt.html" (dict "page" . "key" "toc")) (ge (len .Fragments.HeadingsMap) 2) }}
+<details class="toc" open>
+  <summary>{{ T "contents" }}</summary>
+  {{ .TableOfContents }}
+</details>
+{{- /* Starts closed on phones, where it sits above the post. */}}
+<script>if(matchMedia("(max-width:860px)").matches)document.currentScript.previousElementSibling.open=false</script>
+{{- end }}

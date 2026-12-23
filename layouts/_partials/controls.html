@@ -1,0 +1,16 @@
+{{- $page := . }}
+<div class="controls">
+  {{- with site.Menus.main }}
+  <nav class="keys" aria-label="{{ T "main_menu" }}">
+    <ul>
+      {{- range . }}
+      {{- $here := $page.IsMenuCurrent .Menu . }}
+      {{- $inside := or ($page.HasMenuCurrent .Menu .) (and .Page .Page.IsSection (not .Page.IsHome) (eq $page.Section .Page.Section)) }}
+      <li><a href="{{ .URL }}"{{ if $here }} aria-current="page"{{ else if $inside }} aria-current="true"{{ end }}>{{ .Pre }}{{ .Name }}{{ .Post }}</a></li>
+      {{- end }}
+    </ul>
+  </nav>
+  {{- end }}
+  {{ partial "languages.html" . }}
+  <button class="switch" type="button" hidden data-label="{{ T "color_theme" }}" data-auto="{{ T "theme_auto" }}" data-dark="{{ T "theme_dark" }}" data-light="{{ T "theme_light" }}"><i aria-hidden="true"></i><span>{{ T "theme_auto" }}</span></button>
+</div>

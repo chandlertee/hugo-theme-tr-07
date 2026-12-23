@@ -1,0 +1,9 @@
+{{- /*
+Returns a true/false option: the page's front matter if it sets the key,
+otherwise the site's [params.tr07].
+@context {page}   page
+@context {string} key   lowercase
+*/}}
+{{- $v := index site.Params.tr07 .key }}
+{{- if isset .page.Params .key }}{{ $v = index .page.Params .key }}{{ end }}
+{{- return $v }}

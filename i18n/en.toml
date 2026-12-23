@@ -1,0 +1,82 @@
+# Interface text. Copy this file to your site's i18n/ folder under your
+# language code (de.toml, fr.toml...) to translate or reword any of it.
+
+[skip_to_content]
+other = "Skip to content"
+[main_menu]
+other = "Main"
+[languages]
+other = "Languages"
+[social]
+other = "Elsewhere"
+[home]
+other = "Home"
+[rss]
+other = "RSS"
+[theme]
+other = "Theme"
+
+[color_theme]
+other = "Color theme"
+[theme_auto]
+other = "Auto"
+[theme_dark]
+other = "Dark"
+[theme_light]
+other = "Light"
+
+[side]
+other = "Side {{ .Letter }}"
+[all_in]
+other = "All {{ .Title }}"
+[tracks]
+one = "{{ .Count }} track"
+other = "{{ .Count }} tracks"
+[part_of]
+other = "Track {{ .Part }} of {{ .Total }}"
+
+[reading_time]
+other = "{{ .Count }} min"
+[updated]
+other = "updated"
+[draft]
+other = "draft"
+[contents]
+other = "Contents"
+[related]
+other = "Related"
+[link_to_section]
+other = "Link to {{ .Title }}"
+
+[newer]
+other = "Newer"
+[older]
+other = "Older"
+[pages]
+other = "Pages"
+[more_posts]
+other = "More posts"
+
+[copy]
+other = "Copy"
+[copied]
+other = "Copied"
+
+[note]
+other = "Note"
+[tip]
+other = "Tip"
+[important]
+other = "Important"
+[warning]
+other = "Warning"
+[caution]
+other = "Caution"
+
+[not_found_title]
+other = "End of tape"
+[not_found_text]
+other = "There's no page at this address."
+
+[table]
+other = "Table"

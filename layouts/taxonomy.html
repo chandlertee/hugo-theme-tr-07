@@ -1,0 +1,10 @@
+{{ define "main" }}
+<div class="column">
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  <ul class="terms-index">
+    {{- range .Data.Terms.ByCount }}
+    <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a> <span>{{ T "tracks" .Count }}</span></li>
+    {{- end }}
+  </ul>
+</div>
+{{ end }}

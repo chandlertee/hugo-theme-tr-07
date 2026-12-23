@@ -1,0 +1,12 @@
+{{- /* Rewind to the older post, fast-forward to the newer one. Only for pages
+       in a section: top-level ones like About aren't a sequence. */}}
+{{- if and (partial "_funcs/opt.html" (dict "page" . "key" "prevnext")) (not .CurrentSection.IsHome) (or .PrevInSection .NextInSection) }}
+<nav class="prevnext" aria-label="{{ T "more_posts" }}">
+  {{- with .PrevInSection }}
+  <a href="{{ .RelPermalink }}" rel="prev"><small>{{ partial "icon.html" "rewind" }}{{ T "older" }}</small>{{ .LinkTitle }}</a>
+  {{- end }}
+  {{- with .NextInSection }}
+  <a class="next" href="{{ .RelPermalink }}" rel="next"><small>{{ T "newer" }}{{ partial "icon.html" "forward" }}</small>{{ .LinkTitle }}</a>
+  {{- end }}
+</nav>
+{{- end }}
