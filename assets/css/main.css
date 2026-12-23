@@ -1,22 +1,114 @@
+:root {
+  --bg-darkest: #1E1E1E; /* Very dark gray for a solid, machine-like background */
+  --bg-dark:    #333333; /* Dark gray echoing the rugged exterior of cassette recorders */
+  --black:      #4A4A4A; /* Muted gray for primary text and base elements */
+  --black-b:    #606060; /* Lighter gray for headers and borders */
+  --white:      #F0EDE4; /* Warm beige reminiscent of the NES console’s classic exterior */
+  --white-b:    #FFFFFF; /* Pure white for crisp, clear highlights */
+
+  --red:        #C62828; /* Retro cassette red ideal for alerts and buttons */
+  --red-b:      #EF5350; /* Lighter red for hover states and active elements */
+  --green:      #2E7D32; /* Deep green evoking indicator lights on vintage gear */
+  --green-b:    #66BB6A; /* A softer green for interactive accents */
+  --yellow:     #F9A825; /* Bold yellow akin to vintage LED displays */
+  --yellow-b:   #FFCA28; /* Lighter yellow for subtle highlights */
+  --blue:       #1565C0; /* Classic blue inspired by retro tech interfaces */
+  --blue-b:     #42A5F5; /* Light blue variant for interactive elements */
+  --magenta:    #8E24AA; /* Muted magenta to add a touch of dynamic retro flair */
+  --magenta-b:  #AB47BC; /* A lighter magenta for secondary accents */
+  --cyan:       #00838F; /* Deep cyan reminiscent of analog display elements */
+  --cyan-b:     #26C6DA; /* Lighter cyan for added contrast */
+  --orange:     #EF6C00; /* Bold orange echoing vintage control panels */
+  --orange-b:   #FF9800; /* Lighter orange for hover and focus effects */
+  --brown:      #6D4C41; /* Warm brown capturing the nostalgic feel of classic consoles */
+  --brown-b:    #A1887F; /* A softer brown to complement the darker tones */
+  --pink:       #AD1457; /* Vintage pink that adds a retro pop of color */
+  --pink-b:     #F48FB1; /* Light pink for interactive elements and accents */
+
+  /* Default Theme (Light Mode) */
+  --bg-color:         var(--white);
+  --code-bg-color:    var(--white-b);
+  --text-color:       var(--black);
+  --header-color:     var(--black-b);
+  --link-color:       var(--blue);
+  --link-hover-color: var(--blue-b);
+  --link-visited-color: var(--magenta);
+  --link-active-color: var(--red);
+  --border-color:     var(--black-b);
+  --button-bg:        var(--red);
+  --button-text:      var(--white);
+  --button-hover-bg:  var(--red-b);
+  --input-border:     var(--black);
+  --input-focus-border: var(--green);
+  --highlight-bg-color: var(--yellow);
+  --highlight-color:  var(--black-b);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color:         var(--bg-dark);
+    --code-bg-color:    var(--bg-darkest);
+    --text-color:       var(--white);
+    --header-color:     var(--white-b);
+    --link-color:       var(--pink);
+    --link-hover-color: var(--pink-b);
+    --link-visited-color: var(--magenta);
+    --link-active-color: var(--red);
+    --border-color:     var(--black-b);
+    --button-bg:        var(--red-b);
+    --button-text:      var(--bg-dark);
+    --button-hover-bg:  var(--red);
+    --input-border:     var(--black-b);
+    --input-focus-border: var(--green-b);
+    --highlight-bg-color: var(--yellow);
+    --highlight-color:  var(--black);
+  }
+}
+
+@font-face {
+  font-family: 'Radio Stars';
+  src: url('../font/Radio Stars.otf') format('opentype');
+}
+@font-face {
+  font-family: 'NK57 Monospace Rg';
+  src: url('../font/nk57-monospace.rg-regular.otf') format('opentype');
+}
+
 body {
-  color: #222;
-  font-family: sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'NK57 Monospace Rg', monospace;
   line-height: 1.5;
-  margin: 1rem;
+  margin: 1rem auto;
   max-width: 768px;
 }
 
 header {
-  border-bottom: 1px solid #222;
+  border-bottom: 1px solid var(--header-color);
   margin-bottom: 1rem;
 }
 
 footer {
-  border-top: 1px solid #222;
+  border-top: 1px solid var(--border-color);
   margin-top: 1rem;
 }
 
+/* Links */
 a {
-  color: #00e;
+  color: var(--link-color);
   text-decoration: none;
+  border-bottom: var(--link-color) 1px solid;
+}
+
+a:hover {
+  color: var(--link-hover-color);
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Radio Stars', monospace;
+}
+
+h1 {
+  font-size: 2rem;
 }
