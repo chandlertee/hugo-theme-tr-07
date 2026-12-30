@@ -1,11 +1,11 @@
 +++
-title = "Code in the window"
+title = "Code on the tube"
 description = "Highlighting, line numbers and a copy button."
 date = 2026-12-20T09:00:00-06:00
 tags = ["writing"]
 +++
 
-Code sits in a dark window in both modes. Each block shows its language and has a copy button.
+Code goes on the green tube in both modes. Each block shows its language and has a copy button.
 
 ## Highlighting
 
@@ -21,7 +21,7 @@ type Side struct {
 }
 
 func main() {
-	a := Side{Letter: "A", Tracks: []string{"Red and silver", "Load the tape"}}
+	a := Side{Letter: "A", Tracks: []string{"Cassette futurism", "Load the tape"}}
 	for i, t := range a.Tracks {
 		fmt.Printf("%s%d %s\n", a.Letter, i+1, t)
 	}

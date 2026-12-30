@@ -11,17 +11,18 @@ capitalizeListTitles = false   # keep tag and series names as typed
   pagerSize = 5
 
 [params]
-  description = "A Hugo theme that looks like a pocket cassette player: red paint, brushed silver, and a tape that winds as you read."
+  description = "A Hugo theme that looks like the console of an old spaceship, with a tape that winds as you read."
   mainSections = ["posts", "notes"]
   favicon = "favicon.svg"
-
-[params.tr07]
-  tagline = "A cassette player for your words"
 
 [taxonomies]
   tag = "tags"
   series = "series"
 
+[[menus.main]]
+  name = "Home"
+  pageRef = "/"
+  weight = 5
 [[menus.main]]
   name = "Posts"
   pageRef = "/posts"

@@ -8,24 +8,39 @@ series = ["Setting up TR-07"]
 
 Every color is a CSS variable. Make a file at `assets/css/custom.css` in your site and the theme loads it after its own.
 
-## A blue one
+## An amber tube
 
 ```css
 :root {
-  --red: light-dark(#1d4f91, #173f74);
-  --red-2: light-dark(#123765, #0f2b50);
-  --link: light-dark(#1a4a8a, #8fbcff);
+  --glow: #ffb84d;
+  --tube: #120a02;
+  --tube-2: #40290a;
+  --code-mute: #c2935a;
+  --code-key: #ffe0a8;
+  --code-string: #fff3dc;
 }
 ```
 
-The first color in each pair is for light mode and the second is for dark.
+That changes the tube and the code blocks.
+
+## Different plastic
+
+```css
+:root {
+  --case: light-dark(#d9dcdf, #3a3d41);
+  --case-2: light-dark(#a9aeb3, #232529);
+  --bg: light-dark(#c3c7cb, #17181a);
+}
+```
+
+That one is silver. `light-dark()` takes the light mode color first and the dark mode color second.
 
 ## Fonts and width
 
 ```css
 :root {
   --sans: Charter, Georgia, serif;
-  --column: 680px;
+  --column: 720px;
 }
 ```
 

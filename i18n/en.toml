@@ -48,6 +48,8 @@ other = "Related"
 [link_to_section]
 other = "Link to {{ .Title }}"
 
+[newest]
+other = "Newest"
 [newer]
 other = "Newer"
 [older]

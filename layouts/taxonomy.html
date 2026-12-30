@@ -1,7 +1,7 @@
 {{ define "main" }}
-<div class="column">
-  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
-  <ul class="terms-index">
+<div class="stack">
+  {{ with .Content }}<div class="sheet"><div class="prose">{{ . }}</div></div>{{ end }}
+  <ul class="terms-index panel">
     {{- range .Data.Terms.ByCount }}
     <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a> <span>{{ T "tracks" .Count }}</span></li>
     {{- end }}

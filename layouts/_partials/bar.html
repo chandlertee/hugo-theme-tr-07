@@ -1,4 +1,11 @@
-<div class="edge"><div class="wrap bar">
-  <a class="logo" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
-  {{ partial "controls.html" . }}
-</div></div>
+{{- /*
+The top of the console: site name, stripes, languages, color theme switch.
+@context {page} page
+@context {bool} h1    make the site name the page's heading
+*/}}
+<div class="brand">
+  {{ if .h1 }}<h1 class="logo">{{ site.Title }}</h1>{{ else }}<a class="logo" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>{{ end }}
+  <span class="stripes" aria-hidden="true"></span>
+  {{ partial "languages.html" .page }}
+  <button class="switch" type="button" hidden data-label="{{ T "color_theme" }}" data-auto="{{ T "theme_auto" }}" data-dark="{{ T "theme_dark" }}" data-light="{{ T "theme_light" }}"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>{{ T "theme_auto" }}</span></button>
+</div>

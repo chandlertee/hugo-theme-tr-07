@@ -1,10 +1,10 @@
 name = "TR-07"
 license = "MIT"
 licenselink = "https://github.com/chandlertee/hugo-theme-tr-07/blob/main/LICENSE"
-description = "A blog theme that looks like a red and silver pocket cassette player. Posts are numbered tracks on side A and side B, and the tape winds from reel to reel as you read."
+description = "A cassette futurism blog theme that looks like the console of an old spaceship. Posts are numbered tracks on side A and side B, and the tape winds from reel to reel as you read."
 homepage = "https://github.com/chandlertee/hugo-theme-tr-07"
 demosite = "https://chandlertee.github.io/hugo-theme-tr-07/"
-tags = ["blog", "personal", "retro", "dark", "light", "responsive"]
+tags = ["blog", "personal", "retro", "cassette futurism", "dark", "light", "responsive"]
 features = ["light and dark mode", "reading progress", "table of contents", "syntax highlighting", "copy code button", "alerts", "cover images", "series", "related posts", "pagination", "rss", "open graph", "i18n", "multilingual", "print styles", "hugo modules"]
 min_version = "0.146.0"
 

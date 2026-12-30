@@ -1,0 +1,28 @@
+{{- /*
+Works out the home page's sides from [params.tr07]. Returns a slice of dicts:
+pages, start, total, and for a whole section also section, title and more.
+*/}}
+{{- $n := int site.Params.tr07.tracks }}
+{{- $sections := site.Params.tr07.sides }}
+{{- if not $sections }}{{ $sections = site.MainSections }}{{ end }}
+{{- $sides := slice }}
+{{- if eq (len $sections) 1 }}
+  {{- /* One section fills both sides, and side B carries on counting. */}}
+  {{- $all := (where site.RegularPages "Section" (index $sections 0)).ByDate.Reverse }}
+  {{- $shown := first (mul $n 2) $all }}
+  {{- $half := int (math.Ceil (div (len $shown) 2.0)) }}
+  {{- $sec := site.GetPage (printf "/%s" (index $sections 0)) }}
+  {{- $more := gt (len $all) (len $shown) }}
+  {{- $sides = $sides | append (dict "pages" (first $half $shown) "start" 1 "total" $half) }}
+  {{- with after $half $shown }}
+    {{- $sides = $sides | append (dict "pages" . "start" (add $half 1) "total" (sub (len $all) $half) "section" $sec "more" $more) }}
+  {{- end }}
+{{- else }}
+  {{- range $sections }}
+    {{- $all := (where site.RegularPages "Section" .).ByDate.Reverse }}
+    {{- with $all }}
+      {{- $sides = $sides | append (dict "pages" (first $n .) "start" 1 "total" (len .) "section" (site.GetPage (printf "/%s" (index . 0).Section)) "title" true "more" (gt (len .) $n)) }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- return $sides }}

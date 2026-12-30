@@ -1,13 +1,15 @@
 {{ define "main" }}
-<div class="column">
-  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+<div class="stack">
+  {{ with .Content }}<div class="sheet"><div class="prose">{{ . }}</div></div>{{ end }}
+  <div class="panel">
   {{- /* A series plays in order: track one first, all on one page. */}}
   {{- if eq .Data.Plural "series" }}
-  {{ partial "tracks.html" (dict "pages" .Pages.ByDate "start" 1 "descriptions" true) }}
+  {{ partial "tracks.html" (dict "pages" .Pages.ByDate "start" 1) }}
   {{- else }}
   {{- $pager := .Paginate .Pages }}
-  {{ partial "tracks.html" (dict "pages" $pager.Pages "start" (add 1 (mul (sub $pager.PageNumber 1) $pager.PagerSize)) "descriptions" true) }}
+  {{ partial "tracks.html" (dict "pages" $pager.Pages "start" (add 1 (mul (sub $pager.PageNumber 1) $pager.PagerSize))) }}
   {{ partial "pager.html" $pager }}
   {{- end }}
+  </div>
 </div>
 {{ end }}

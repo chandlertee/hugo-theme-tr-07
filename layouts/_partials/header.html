@@ -1,8 +1,13 @@
-<header>
-  {{ partial "bar.html" . }}
-  <div class="shell"><div class="wrap page-head">
-    <h1>{{ .Title }}</h1>
-    {{ partial "meta.html" . }}
-  </div></div>
-  <div class="trim"></div>
+<header class="wrap">
+  <div class="panel">
+    {{ partial "bar.html" (dict "page" .) }}
+    {{ partial "keys.html" . }}
+    <div class="bezel"><div class="tube">
+      {{ partial "meta.html" . }}
+      <h1>{{ .Title }}</h1>
+      {{- with .Description }}
+      <p>{{ . }}</p>
+      {{- end }}
+    </div></div>
+  </div>
 </header>

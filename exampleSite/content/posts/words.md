@@ -22,16 +22,16 @@ This page has a bit of everything, so you can see how it all looks.
 
 | Part of the page | On a desktop | On a phone |
 | --- | --- | --- |
-| Tape window | Beside the post | Home page only |
+| Tape bay | Beside the post | Hidden |
 | Contents | Beside the post | Folded, above the post |
 | Track lists | Two columns | One column |
 
 ## Quotes and alerts
 
-> The reading column is plain text on a plain background.
+> Your posts are plain text on a plain sheet.
 
 > [!NOTE]
-> Alerts have a small light. Notes and tips are green.
+> Alerts have a small lamp. Notes and tips are green.
 
 > [!WARNING]
 > Warnings are amber.

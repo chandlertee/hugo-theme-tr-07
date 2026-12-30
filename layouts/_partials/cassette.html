@@ -1,0 +1,20 @@
+{{- /* Line drawing of a cassette for the home page's tube. Its reels wind with
+       the page too. */}}
+<svg class="deck wire" viewBox="0 0 520 330" aria-hidden="true" focusable="false">
+  <path d="M22 6h476l16 16v286l-16 16H22L6 308V22z"/>
+  <path d="M96 324l18-62h292l18 62M40 34h440v196H40zM40 72h440M40 196h440M130 88h260a44 44 0 0 1 0 88H130a44 44 0 0 1 0-88z"/>
+  <path d="M196 104h128v56H196zM260 104v56M212 118v10M228 118v10M244 118v10M276 118v10M292 118v10M308 118v10"/>
+  <path stroke-dasharray="14 6" d="M52 53h180M52 212h90M300 53h168"/>
+  <path d="M160 296h14v14h-14zM346 296h14v14h-14zM18 18h10M18 312h10M492 18h10M492 312h10"/>
+  <circle cx="216" cy="302" r="9"/><circle cx="304" cy="302" r="9"/>
+  <circle class="supply" cx="152" cy="132" r="43"/>
+  <circle class="takeup" cx="368" cy="132" r="17"/>
+  {{- range $x := slice 152 368 }}
+  <g class="reel">
+    <circle cx="{{ $x }}" cy="132" r="24"/>
+    {{- range $a := seq 0 60 300 }}
+    <path class="tooth" d="M{{ $x }} 108v10" transform="rotate({{ $a }} {{ $x }} 132)"/>
+    {{- end }}
+  </g>
+  {{- end }}
+</svg>

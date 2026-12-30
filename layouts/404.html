@@ -1,13 +1,14 @@
 {{ define "header" }}
-<header>
-  {{ partial "bar.html" . }}
-  <div class="shell"><div class="wrap page-head"><h1>{{ T "not_found_title" }}</h1></div></div>
-  <div class="trim"></div>
+<header class="wrap">
+  <div class="panel">
+    {{ partial "bar.html" (dict "page" .) }}
+    {{ partial "keys.html" . }}
+    <div class="bezel"><div class="tube">
+      <h1>{{ T "not_found_title" }}</h1>
+      <p>{{ T "not_found_text" }} <span class="cursor" aria-hidden="true"></span></p>
+      <p><a href="{{ site.Home.RelPermalink }}">{{ T "home" }}</a></p>
+    </div></div>
+  </div>
 </header>
 {{ end }}
-{{ define "main" }}
-<div class="column prose">
-  <p>{{ T "not_found_text" }}</p>
-  <p><a href="{{ site.Home.RelPermalink }}">{{ T "home" }}</a></p>
-</div>
-{{ end }}
+{{ define "main" }}{{ end }}

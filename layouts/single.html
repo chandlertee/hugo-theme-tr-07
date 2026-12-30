@@ -1,11 +1,11 @@
 {{ define "main" }}
 {{- $toc := partial "toc.html" . }}
 <div class="post">
-  <aside class="deck-side">
-    {{ partial "tape.html" . }}
+  <aside class="side panel">
+    <div class="bay">{{ partial "tape.html" . }}</div>
     {{ $toc }}
   </aside>
-  <article>
+  <article class="sheet">
     {{- with .Resources.ByType "image" }}{{ with .GetMatch "{*cover*,*feature*}" }}
     <div class="cover">{{ partial "image.html" (dict "res" . "alt" ($.Params.coverAlt | default "") "eager" true) }}</div>
     {{- end }}{{ end }}

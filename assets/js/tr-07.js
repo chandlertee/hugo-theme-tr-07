@@ -1,4 +1,4 @@
-// Tape window: tape winds from the left reel to the right as you scroll. On a
+// Tape bay: tape winds from the left reel to the right as you scroll. On a
 // post it tracks the text, so both reels stop when you reach the last line.
 (() => {
   const decks = document.querySelectorAll(".deck");
