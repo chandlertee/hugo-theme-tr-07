@@ -2,9 +2,11 @@
 {{- $pager := .Paginate .Pages }}
 <div class="stack">
   {{ with .Content }}<div class="sheet"><div class="prose">{{ . }}</div></div>{{ end }}
+  {{- if .Pages }}
   <div class="panel">
   {{ partial "tracks.html" (dict "pages" $pager.Pages "start" (add 1 (mul (sub $pager.PageNumber 1) $pager.PagerSize))) }}
   {{ partial "pager.html" $pager }}
   </div>
+  {{- end }}
 </div>
 {{ end }}

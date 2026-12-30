@@ -1,17 +1,27 @@
 {{- /* The main menu, as console keys. The first is red and the last is amber
-       unless a menu item sets params.color to red, amber or plain. */}}
+       unless a menu item sets params.color to red, amber or plain. When the
+       current key has a submenu, it shows as a row of smaller keys below. */}}
 {{- $page := . }}
+{{- $sub := slice }}
 {{- with site.Menus.main }}
 <nav class="keys" aria-label="{{ T "main_menu" }}">
-  <ul>
+  <ul{{ if gt (len .) 8 }} class="many"{{ end }}>
     {{- $last := sub (len .) 1 }}
     {{- range $i, $item := . }}
     {{- $here := $page.IsMenuCurrent .Menu . }}
     {{- $inside := or ($page.HasMenuCurrent .Menu .) (and .Page .Page.IsSection (not .Page.IsHome) (eq $page.Section .Page.Section)) }}
+    {{- if and .HasChildren (or $here $inside) }}{{ $sub = .Children }}{{ end }}
     {{- $color := cond (eq $i 0) "red" (cond (eq $i $last) "amber" "plain") }}
     {{- with .Params.color }}{{ $color = . }}{{ end }}
     <li><a class="key key-{{ $color }}" href="{{ .URL }}"{{ if $here }} aria-current="page"{{ else if $inside }} aria-current="true"{{ end }}>{{ .Pre }}{{ .Name }}{{ .Post }}</a></li>
     {{- end }}
   </ul>
+  {{- with $sub }}
+  <ul class="subkeys">
+    {{- range . }}
+    <li><a class="key" href="{{ .URL }}"{{ if $page.IsMenuCurrent .Menu . }} aria-current="page"{{ end }}>{{ .Pre }}{{ .Name }}{{ .Post }}</a></li>
+    {{- end }}
+  </ul>
+  {{- end }}
 </nav>
 {{- end }}

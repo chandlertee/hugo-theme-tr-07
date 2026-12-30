@@ -1,6 +1,7 @@
 {{ define "main" }}
 <div class="stack">
   {{ with .Content }}<div class="sheet"><div class="prose">{{ . }}</div></div>{{ end }}
+  {{- if .Pages }}
   <div class="panel">
   {{- /* A series plays in order: track one first, all on one page. */}}
   {{- if eq .Data.Plural "series" }}
@@ -11,5 +12,6 @@
   {{ partial "pager.html" $pager }}
   {{- end }}
   </div>
+  {{- end }}
 </div>
 {{ end }}

@@ -113,6 +113,10 @@ header.wrap { padding-top: 22px; }
 .dash .keys ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .dash .keys li:last-child:nth-child(odd) { grid-column: span 2; }
 .dash .key { min-height: 76px; }
+/* A long menu gets shorter keys, so the console keeps its shape. */
+.dash .many .key { min-height: 56px; font-size: 16px; }
+.keys .subkeys { display: flex; flex-wrap: wrap; margin-top: 12px; padding-top: 12px; border-top: 1px solid #ffffff2e; }
+.keys .subkeys .key { flex-direction: row; align-items: center; justify-content: flex-start; min-height: 40px; font-size: 15px; }
 .bay { padding: 14px; border-radius: 14px; background: var(--slot); box-shadow: var(--sunk); }
 .dash .bay { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
 .bay-index { margin: 0; padding: 0 4px; list-style: none; color: #dcd8cc; font: 15px/1.4 var(--mono); }
@@ -275,7 +279,8 @@ summary.alert-label { cursor: pointer; }
   .keys { padding: 10px; }
   .keys ul { display: flex; flex-wrap: wrap; gap: 9px; }
   .keys li { flex: 1 0 84px; min-width: max-content; }
-  .key, .dash .key { min-height: 54px; padding: 8px 10px 11px; font-size: 16px; }
+  .keys .subkeys li { flex-grow: 0; }
+  .key, .dash .key, .dash .many .key { min-height: 54px; padding: 8px 10px 11px; font-size: 16px; }
   .bezel { border-radius: 22px; }
   .sides, .stack, .post { gap: 16px; padding-block: 18px 28px; }
   .side { position: static; max-height: none; padding: 12px 16px; }

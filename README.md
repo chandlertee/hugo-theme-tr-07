@@ -74,7 +74,21 @@ These are the defaults, except for the description, favicon and menus:
   weight = 10
 ```
 
-The first key is red and the last is amber. To choose for yourself, give a menu item `params = { color = "red" }`, or `amber` or `plain`.
+### Menu keys
+
+Every item in the `main` menu is a key, in `weight` order. Add as many as you like: the tray wraps, and the keys get shorter past eight. To get a key for each section without listing them, put this at the top of `hugo.toml`:
+
+```toml
+sectionPagesMenu = "main"
+```
+
+The first key is red and the last is amber. To choose for yourself, give an item `params = { color = "red" }`, or `amber` or `plain`.
+
+Items with a `parent` show up as a row of smaller keys once you're in that part of the site.
+
+A new section doesn't get a side on the home page by itself. Add it to `sides`, or to `mainSections`.
+
+### Introduction
 
 For a longer introduction on the home page, write it in `content/_index.md`. It replaces the description there.
 
